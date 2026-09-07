@@ -1,13 +1,20 @@
-const form = document.getElementById("container");
-form.addEventListener("submit",(e)=>{
+const form = document.getElementById("calculatorForm");
+const resultMessage = document.getElementById("h2");
+
+form.addEventListener("submit", (e) => {
     e.preventDefault();
     const boy = document.getElementById("boy");
     const girl = document.getElementById("girl");
-    
-    const l1 = boy.value.length;
-    const l2 = girl.value.length;
-    const result = (l1+l2)%100;
-    document.getElementById("h2").textContent = ` Result: Your love percentage is ${result}%`;
-    form.reset();
 
+    const firstName = boy.value.trim();
+    const secondName = girl.value.trim();
+
+    if (!firstName || !secondName) {
+        resultMessage.textContent = "Please enter both names to continue.";
+        return;
+    }
+
+    const result = (firstName.length + secondName.length) % 100;
+    resultMessage.textContent = `Your love compatibility is ${result}%.`;
+    form.reset();
 });
